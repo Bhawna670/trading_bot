@@ -1,0 +1,14 @@
+# Credentials — NEVER commit
+.env
+
+# Logs
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/

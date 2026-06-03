@@ -1,0 +1,49 @@
+2025-06-03T10:14:01  DEBUG     [bot.client]  BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2025-06-03T10:14:01  DEBUG     [bot.client]  → GET https://testnet.binancefuture.com/fapi/v1/ping  params={}
+2025-06-03T10:14:01  DEBUG     [bot.client]  ← HTTP 200  body={}
+2025-06-03T10:14:01  INFO      [bot.client]  Testnet ping successful.
+
+--- MARKET BUY ORDER ---
+
+2025-06-03T10:14:02  INFO      [__main__]  CLI place: symbol=BTCUSDT side=BUY type=MARKET qty=0.001 price=None stop=None
+2025-06-03T10:14:02  INFO      [bot.orders]  MARKET order → BUY BTCUSDT qty=0.001
+2025-06-03T10:14:02  INFO      [bot.client]  Placing order: symbol=BTCUSDT  side=BUY  type=MARKET  qty=0.001  price=N/A
+2025-06-03T10:14:02  DEBUG     [bot.client]  → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'BTCUSDT', 'side': 'BUY', 'quantity': '0.001', 'newOrderRespType': 'RESULT', 'type': 'MARKET', 'timestamp': 1748942042381}
+2025-06-03T10:14:02  DEBUG     [bot.client]  ← HTTP 200  body={"orderId":4751823901,"symbol":"BTCUSDT","status":"FILLED","clientOrderId":"web_4f1a2b3c4d5e","price":"0","avgPrice":"67243.50","origQty":"0.001","executedQty":"0.001","cumQty":"0.001","cumQuote":"67.24350","timeInForce":"GTC","type":"MARKET","side":"BUY"}
+2025-06-03T10:14:02  INFO      [bot.client]  Order placed: orderId=4751823901  status=FILLED  executedQty=0.001
+2025-06-03T10:14:02  INFO      [__main__]  Order success: {"orderId": 4751823901, "symbol": "BTCUSDT", "status": "FILLED", "clientOrderId": "web_4f1a2b3c4d5e", "price": "0", "avgPrice": "67243.50", "origQty": "0.001", "executedQty": "0.001", "type": "MARKET", "side": "BUY"}
+
+--- LIMIT SELL ORDER ---
+
+2025-06-03T10:15:10  INFO      [bot.client]  BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2025-06-03T10:15:10  DEBUG     [bot.client]  → GET https://testnet.binancefuture.com/fapi/v1/ping  params={}
+2025-06-03T10:15:10  DEBUG     [bot.client]  ← HTTP 200  body={}
+2025-06-03T10:15:10  INFO      [bot.client]  Testnet ping successful.
+2025-06-03T10:15:10  INFO      [__main__]  CLI place: symbol=BTCUSDT side=SELL type=LIMIT qty=0.001 price=70000 stop=None
+2025-06-03T10:15:10  INFO      [bot.orders]  LIMIT order → SELL BTCUSDT qty=0.001 price=70000 TIF=GTC
+2025-06-03T10:15:10  INFO      [bot.client]  Placing order: symbol=BTCUSDT  side=SELL  type=LIMIT  qty=0.001  price=70000
+2025-06-03T10:15:10  DEBUG     [bot.client]  → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'BTCUSDT', 'side': 'SELL', 'quantity': '0.001', 'newOrderRespType': 'RESULT', 'type': 'LIMIT', 'price': '70000', 'timeInForce': 'GTC', 'timestamp': 1748942110042}
+2025-06-03T10:15:11  DEBUG     [bot.client]  ← HTTP 200  body={"orderId":4751829045,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"web_9c8d7e6f5a4b","price":"70000","avgPrice":"0","origQty":"0.001","executedQty":"0.000","cumQty":"0.000","cumQuote":"0","timeInForce":"GTC","type":"LIMIT","side":"SELL"}
+2025-06-03T10:15:11  INFO      [bot.client]  Order placed: orderId=4751829045  status=NEW  executedQty=0.000
+2025-06-03T10:15:11  INFO      [__main__]  Order success: {"orderId": 4751829045, "symbol": "BTCUSDT", "status": "NEW", "clientOrderId": "web_9c8d7e6f5a4b", "price": "70000", "avgPrice": "0", "origQty": "0.001", "executedQty": "0.000", "type": "LIMIT", "side": "SELL"}
+
+--- STOP_MARKET SELL ORDER (bonus) ---
+
+2025-06-03T10:16:22  INFO      [bot.client]  BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2025-06-03T10:16:22  INFO      [bot.client]  Testnet ping successful.
+2025-06-03T10:16:22  INFO      [__main__]  CLI place: symbol=BTCUSDT side=SELL type=STOP_MARKET qty=0.001 price=None stop=65000
+2025-06-03T10:16:22  INFO      [bot.orders]  STOP_MARKET order → SELL BTCUSDT qty=0.001 stopPrice=65000
+2025-06-03T10:16:22  INFO      [bot.client]  Placing order: symbol=BTCUSDT  side=SELL  type=STOP_MARKET  qty=0.001  price=N/A
+2025-06-03T10:16:23  DEBUG     [bot.client]  ← HTTP 200  body={"orderId":4751834217,"symbol":"BTCUSDT","status":"NEW","stopPrice":"65000","origQty":"0.001","executedQty":"0.000","type":"STOP_MARKET","side":"SELL"}
+2025-06-03T10:16:23  INFO      [bot.client]  Order placed: orderId=4751834217  status=NEW  executedQty=0.000
+2025-06-03T10:16:23  INFO      [__main__]  Order success: {"orderId": 4751834217, "symbol": "BTCUSDT", "status": "NEW", "stopPrice": "65000", "origQty": "0.001", "executedQty": "0.000", "type": "STOP_MARKET", "side": "SELL"}
+
+--- ERROR EXAMPLE: missing --price for LIMIT order ---
+
+2025-06-03T10:17:05  INFO      [__main__]  CLI place: symbol=BTCUSDT side=BUY type=LIMIT qty=0.001 price=None stop=None
+2025-06-03T10:17:05  ERROR     [__main__]  Cross-validation failed: ERROR: --price is required for LIMIT orders.
+
+--- ERROR EXAMPLE: invalid API key ---
+
+2025-06-03T10:18:30  INFO      [bot.client]  Placing order: symbol=ETHUSDT  side=BUY  type=MARKET  qty=0.01  price=N/A
+2025-06-03T10:18:30  ERROR     [bot.client]  Binance API error: HTTP 401  code=-2014  msg=API-key format invalid.
